@@ -1,5 +1,5 @@
 export const CAKE_WORDING_LIMIT = 50;
-export const GREETING_LIMIT = 500;
+export const GREETING_LIMIT = 100;
 export const MAX_QUANTITY = 99;
 
 export const DELIVERY_TIMES = [

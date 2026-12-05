@@ -181,7 +181,8 @@
 .group-order__copy img { width: 162px; height: auto; margin-bottom: 16px; }
 .group-order__copy p { max-width: 438px; font-weight: 500; margin-block: 8px 24px; }
 .group-order__image { position: relative; aspect-ratio: 668 / 534; overflow: hidden; }
-.group-order__image img { object-fit: cover; }
+.group-order__image img { object-fit: cover; object-position: center bottom; }
+.group-order .store-button { min-height: 40px; }
 
 .store-button {
   min-height: 48px;
@@ -351,6 +352,7 @@
   .hero-shade { background: linear-gradient(180deg, #0008, transparent 25%, transparent 60%, #0009); }
   .hero-shade::before, .hero-shade::after { content: none; }
   .hero h1 { left: 16px; bottom: 40px; font-size: clamp(22px, 6vw, 32px); line-height: 1.24; }
+  .section-title { font-size: 20px; line-height: 28px; }
   .signature { padding-block: 40px 48px; }
   .signature__link { display: none; }
   .signature__mobile-link { display: inline-flex; width: 100%; margin-top: 24px; }
@@ -377,11 +379,10 @@
   .craft .editorial-photo img { width: 302%; height: 99.88%; left: -103.22%; top: 0; }
   .craft::after { left: -111.4%; top: 3.96%; width: 336.7%; height: 192.9%; background-image: url("/bakery/craft-mobile-text.svg"); transform: none; }
   .craft__copy { bottom: 24px; }
-  .craft h2 { font-size: 23px; }
+  .craft h2 { font-size: 20px; line-height: 28px; }
   .group-order { grid-template-columns: 1fr; gap: 32px; padding-block: 40px 48px; }
   .group-order__copy { padding-left: 0; }
   .group-order__copy img { width: 140px; }
-  .group-order .store-button { min-height: 40px; }
   .footer-grid { grid-template-columns: 1fr; padding-block: 40px; gap: 32px; }
   .footer-credit { display: grid; }
   .breadcrumbs { display: none; }
