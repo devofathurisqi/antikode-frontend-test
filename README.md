@@ -2,6 +2,8 @@
 
 A responsive cake storefront built with the Next.js App Router, TypeScript, Tailwind CSS, and shadcn/ui. The storefront follows the supplied desktop and mobile Figma frames and uses the Antikode Natron test API for products, carts, customer sessions, and checkout.
 
+[Live demo on Vercel](https://antikode-frontend-test.vercel.app)
+
 ## Run locally
 
 Use Node.js 22 or newer and npm.
