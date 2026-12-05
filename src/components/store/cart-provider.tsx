@@ -14,7 +14,7 @@ interface CartContextValue {
   loading: boolean;
   busy: boolean;
   error: string | null;
-  stage: CartStage;
+  stage: CartStage | null;
   open: boolean;
   delivery: Delivery | undefined;
   editingId: string | undefined;
@@ -34,7 +34,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [stage, setStage] = useState<CartStage>("cart");
+  const [stage, setStage] = useState<CartStage | null>(null);
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string>();
   const [delivery, setDelivery] = useState<Delivery>();

@@ -40,6 +40,6 @@ export function CakeImage({ image, sizes, eager = false }: { image?: ProductImag
   );
 }
 
-export function FormError({ message }: { message?: string | null }) {
-  return message ? <p className="form-error" role="alert">{message}</p> : null;
+export function FormError({ id, message }: { id?: string; message?: string | null }) {
+  return message ? <p id={id} className="form-error" role="alert">{message}</p> : null;
 }

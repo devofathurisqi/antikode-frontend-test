@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CartProvider } from "@/components/store/cart-provider";
-import { CartDrawer } from "@/components/store/cart-drawer";
+import { CartOverlay } from "@/components/store/cart-overlay";
 import { SiteHeader } from "@/components/store/site-header";
 import { SiteFooter } from "@/components/store/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <SiteFooter />
-          <CartDrawer />
+          <CartOverlay />
           <Toaster position="top-center" theme="light" duration={5500} />
         </CartProvider>
       </body>

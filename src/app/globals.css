@@ -59,7 +59,7 @@
   [aria-current="page"] { font-weight: 700; }
 }
 
-.paper-surface { background: var(--background) url("/bakery/paper.png") repeat-y center top / 100% auto; }
+.paper-surface { background: var(--background) url("/bakery/paper.webp") repeat-y center top / 100% auto; }
 .page-gutter { padding-inline: var(--gutter); }
 #main-content { min-height: 52vh; }
 #main-content:focus { outline: none; }
@@ -87,7 +87,7 @@
   color: white;
   background-color: var(--primary);
 }
-.site-header--overlay { position: absolute; inset: 0 0 auto; background: transparent; }
+body:has(#main-content > .hero) > .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
 .site-header--account { justify-content: center; color: var(--primary); background: transparent; }
 .site-logo { display: inline-flex; align-items: center; padding: 4px; flex-shrink: 0; }
 .site-logo img { width: 130px; height: auto; }
@@ -339,7 +339,7 @@
 
 @media (max-width: 767px) {
   :root { --gutter: 16px; }
-  .paper-surface { background-image: url("/bakery/paper-mobile.png"); background-size: auto 768px; }
+  .paper-surface { background-image: url("/bakery/paper-mobile.webp"); background-size: auto 768px; }
   .site-header { height: 64px; }
   .site-logo { padding: 0 2px; }
   .site-logo img { width: 96px; }

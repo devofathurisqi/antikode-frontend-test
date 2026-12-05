@@ -126,20 +126,34 @@ function EditView({ item, heading }: { item: CartItem; heading: HeadingRef }) {
 }
 
 const blankDelivery: Delivery = { deliveryDate: "", deliveryTime: "", phone: "" };
+const deliveryFields = { deliveryDate: "delivery-date", deliveryTime: "delivery-time", phone: "delivery-phone" } as const;
 
 function DeliveryView({ heading }: { heading: HeadingRef }) {
   const { checkout, delivery, busy, error } = useCart();
   const [details, setDetails] = useState(delivery ?? blankDelivery);
-  const [validationError, setValidationError] = useState<string>();
+  const [validationError, setValidationError] = useState<{ field: keyof Delivery; message: string }>();
   const router = useRouter();
   const now = inJakarta();
   const slots = DELIVERY_TIMES.filter((slot) => details.deliveryDate !== now.date || slot > now.time);
+
+  function changeDetails(values: Partial<Delivery>) {
+    setDetails((current) => ({ ...current, ...values }));
+    setValidationError((current) => current && current.field in values ? undefined : current);
+  }
+
+  function fieldState(field: keyof Delivery) {
+    const invalid = validationError?.field === field;
+    return { "aria-invalid": invalid || undefined, "aria-describedby": invalid ? "delivery-validation" : undefined };
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = deliverySchema.safeParse(details);
     if (!result.success) {
-      setValidationError(result.error.issues[0].message);
+      const { path, message } = result.error.issues[0];
+      const field = path[0] as keyof Delivery;
+      setValidationError({ field, message });
+      document.getElementById(deliveryFields[field])?.focus();
       return;
     }
     setValidationError(undefined);
@@ -153,23 +167,25 @@ function DeliveryView({ heading }: { heading: HeadingRef }) {
       <form onSubmit={submit} className="delivery-form" noValidate>
         <div className="field">
           <Label htmlFor="delivery-date">Delivery Date</Label>
-          <Input id="delivery-date" name="delivery-date" className="line-field" type="date" required min={now.date} disabled={busy} value={details.deliveryDate}
-            onChange={(event) => setDetails({ ...details, deliveryDate: event.target.value, deliveryTime: "" })} />
+          <Input id={deliveryFields.deliveryDate} name="delivery-date" className="line-field" type="date" required min={now.date} disabled={busy} value={details.deliveryDate}
+            {...fieldState("deliveryDate")} onChange={(event) => changeDetails({ deliveryDate: event.target.value, deliveryTime: "" })} />
         </div>
         <div className="field">
           <Label htmlFor="delivery-time">Delivery Time</Label>
-          <Select value={details.deliveryTime || null} onValueChange={(value) => setDetails({ ...details, deliveryTime: value ?? "" })} disabled={busy || slots.length === 0}>
-            <SelectTrigger className="line-field" id="delivery-time"><SelectValue placeholder="Select a time (WIB)" /></SelectTrigger>
+          <Select value={details.deliveryTime || null} onValueChange={(value) => changeDetails({ deliveryTime: value ?? "" })} disabled={busy || slots.length === 0}>
+            <SelectTrigger className="line-field" id={deliveryFields.deliveryTime} {...fieldState("deliveryTime")}>
+              <SelectValue>{(time) => typeof time === "string" && time ? time + " WIB" : "Select a time (WIB)"}</SelectValue>
+            </SelectTrigger>
             <SelectContent alignItemWithTrigger={false}>{slots.map((slot) => <SelectItem key={slot} value={slot}>{slot} WIB</SelectItem>)}</SelectContent>
           </Select>
           {slots.length === 0 && <p className="field-hint">No times remain today. Choose another date.</p>}
         </div>
         <div className="field">
           <Label htmlFor="delivery-phone">Phone Number</Label>
-          <Input className="line-field" id="delivery-phone" name="phone" type="tel" autoComplete="tel" placeholder="Enter phone number" required disabled={busy} value={details.phone}
-            onChange={(event) => setDetails({ ...details, phone: event.target.value })} />
+          <Input className="line-field" id={deliveryFields.phone} name="phone" type="tel" autoComplete="tel" placeholder="Enter phone number" required disabled={busy} value={details.phone}
+            {...fieldState("phone")} onChange={(event) => changeDetails({ phone: event.target.value })} />
         </div>
-        <FormError message={validationError ?? error} />
+        <FormError id={validationError ? "delivery-validation" : undefined} message={validationError?.message ?? error} />
         <Button type="submit" className="store-button w-full" disabled={busy} aria-busy={busy}>{busy ? "Checking out…" : "Proceed to Checkout"}</Button>
       </form>
     </div>
