@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
@@ -46,7 +46,7 @@ function DrawerBack() {
 }
 
 function CartView({ heading }: { heading: HeadingRef }) {
-  const { cart, count, loading, busy, error, openCart, closeCart, refreshCart, removeItem } = useCart();
+  const { cart, count, loading, busy, error, openCart, closeCart, refreshCart, removeItem, addedTitle } = useCart();
   const items = cart?.items ?? [];
   const hasUnavailableItem = items.some((item) => !item.available);
   return (
@@ -57,6 +57,7 @@ function CartView({ heading }: { heading: HeadingRef }) {
       </div>
       <div className="drawer-body">
         <FormError message={error} />
+        {addedTitle && <div className="cart-receipt" role="status"><Check size={17} aria-hidden="true" /><span><strong>Added to your cart</strong><small>{addedTitle}</small></span></div>}
         {loading && !items.length ? (
           <div className="space-y-4" role="status" aria-label="Loading cart">
             <Skeleton className="h-20 rounded-none" /><Skeleton className="h-20 rounded-none" />
@@ -64,7 +65,7 @@ function CartView({ heading }: { heading: HeadingRef }) {
         ) : items.length ? (
           <ul className="cart-items" aria-label="Cart items">
             {items.map((item) => (
-              <li className="cart-item" key={item.id}>
+              <li className="cart-item" key={item.id} data-just-added={addedTitle === item.title || undefined}>
                 <div className="cart-item__image"><CakeImage image={item.image && { ...item.image, alt: "" }} sizes="80px" /></div>
                 <div className="cart-item__info">
                   <div className="cart-item__name"><h3>{item.title}</h3><Price price={item.price} quantity={item.quantity} /></div>
@@ -112,7 +113,7 @@ function EditView({ item, heading }: { item: CartItem; heading: HeadingRef }) {
   }
 
   return (
-    <div className="drawer-body">
+    <div className="drawer-body drawer-step">
       <DrawerBack />
       <SheetTitle ref={heading} tabIndex={-1} className="drawer-heading edit-title">{item.title}</SheetTitle>
       <form onSubmit={update} className="drawer-edit-form">
@@ -161,9 +162,9 @@ function DeliveryView({ heading }: { heading: HeadingRef }) {
   }
 
   return (
-    <div className="drawer-body">
+    <div className="drawer-body drawer-step">
       <DrawerBack />
-      <SheetTitle ref={heading} tabIndex={-1} className="sr-only">Delivery Details</SheetTitle>
+      <SheetTitle ref={heading} tabIndex={-1} className="drawer-heading delivery-title">Delivery Details</SheetTitle>
       <form onSubmit={submit} className="delivery-form" noValidate>
         <div className="field">
           <Label htmlFor="delivery-date">Delivery Date</Label>

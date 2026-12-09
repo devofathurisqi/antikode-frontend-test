@@ -7,7 +7,9 @@ import { Toaster } from "@/components/ui/sonner";
 import "@fontsource-variable/montserrat";
 import "@fontsource/rozha-one/latin-400.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";
+import "@fontsource/eb-garamond/latin-400.css";
 import "./globals.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
   title: { default: "Union Bakery | Handcrafted Cakes", template: "%s | Union Bakery" },

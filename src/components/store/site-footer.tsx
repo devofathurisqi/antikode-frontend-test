@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { mainLinks } from "./shared";
 
 const whatsapp = "https://wa.me/6288211573980";
@@ -6,6 +7,10 @@ const whatsapp = "https://wa.me/6288211573980";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <div className="footer-endnote page-gutter">
+        <p>There’s always<br /> <em>room for cake.</em></p>
+        <Link href="/shop" className="editorial-link">Explore the collection <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </div>
       <div className="footer-grid page-gutter">
         <section aria-label="Union Bakery links">
           <h2>Union Bakery</h2>

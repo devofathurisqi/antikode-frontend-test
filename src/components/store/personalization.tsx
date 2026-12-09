@@ -38,6 +38,13 @@ export function PersonalizationFields({ value, onChange, disabled }: {
           ) : (
             <Textarea className="personalization-field" aria-label="Greeting card message" placeholder={placeholder} disabled={disabled} maxLength={limit} value={value[name]} onChange={(event) => onChange({ ...value, [name]: event.target.value })} />
           ))}
+          {included[name] && <p aria-hidden="true" className="personalization-count">{value[name].length} / {limit}</p>}
+          {name === "greetingWording" && included[name] && value[name].trim() && (
+            <div className="greeting-preview" aria-hidden="true">
+              <span className="eyebrow">Card preview</span>
+              <span>{value[name]}</span>
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -53,7 +60,7 @@ export function QuantityPicker({ quantity, setQuantity, max = MAX_QUANTITY, disa
   return (
     <div className="quantity-picker" role="group" aria-label="Quantity">
       <button type="button" aria-label="Decrease quantity" disabled={disabled || quantity <= 1} onClick={() => setQuantity(quantity - 1)}><Minus size={18} strokeWidth={1.2} aria-hidden="true" /></button>
-      <output aria-live="polite">{quantity}</output>
+      <output aria-live="polite"><span className="quantity-value" key={quantity}>{quantity}</span></output>
       <button type="button" aria-label="Increase quantity" disabled={disabled || quantity >= max} onClick={() => setQuantity(quantity + 1)}><Plus size={18} strokeWidth={1.2} aria-hidden="true" /></button>
     </div>
   );

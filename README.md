@@ -4,6 +4,13 @@ A responsive cake storefront built with the Next.js App Router, TypeScript, Tail
 
 [Live demo on Vercel](https://antikode-frontend-test.vercel.app)
 
+## Creative edition · Every slice tells a story
+
+- The homepage pairs masked typography with an image curtain, then uses a scroll-linked aperture and a sticky stage to move from a full-bleed cake photograph into an editorial layout.
+- The Cake Counter showcases exactly four live API products with directional image transitions and keyboard-operable controls. Shop adds search and price sorting.
+- Product customization includes a live greeting card preview. A cart receipt appears after a successful API response, alongside a cart count animation and quick transitions through edit and delivery.
+- Motion uses CSS keyframes, clipping, native scroll timelines, and React View Transitions for supported product navigation. Browsers without scroll timeline support use a static editorial composition. Reduced-motion settings also keep the story static, with the same shopping features.
+
 ## Run locally
 
 Use Node.js 22 or newer and npm.

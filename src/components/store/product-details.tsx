@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, ViewTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { Product, ProductImage } from "@/lib/store/types";
 import { displaySize, MAX_QUANTITY } from "@/lib/store/format";
@@ -9,10 +9,14 @@ import { useCart } from "./cart-provider";
 import { CakeImage, FormError, Price } from "./shared";
 import { blankPersonalization, PersonalizationFields, QuantityPicker } from "./personalization";
 
-function Gallery({ photo, images, choose, title }: { photo?: ProductImage; images: ProductImage[]; choose: (index: number) => void; title: string }) {
+function Gallery({ photo, images, choose, title, slug, changed }: { photo?: ProductImage; images: ProductImage[]; choose: (index: number) => void; title: string; slug: string; changed: boolean }) {
   return (
     <div className="product-gallery">
-      <div className="product-gallery__large"><CakeImage image={photo} sizes="(max-width: 767px) 100vw, 50vw" eager /></div>
+      <ViewTransition name={"cake-" + slug} default="none" share="cake-share" enter="cake-arrive">
+        <div className="product-gallery__large">
+          <div key={photo?.url ?? title} className="gallery-photo" data-photo-change={changed || undefined}><CakeImage image={photo} sizes="(max-width: 767px) 100vw, 50vw" eager /></div>
+        </div>
+      </ViewTransition>
       {images.length > 1 && (
         <div aria-label={title + " photos"} className="product-gallery__thumbs">
           {images.map((image, index) => (
@@ -28,6 +32,7 @@ function Gallery({ photo, images, choose, title }: { photo?: ProductImage; image
 
 export function ProductDetails({ product, badge }: { product: Product; badge?: string }) {
   const [index, setIndex] = useState(0);
+  const [galleryChanged, setGalleryChanged] = useState(false);
   const [variantId, setVariantId] = useState(product.variants.find((variant) => variant.available)?.id ?? product.variants[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const [custom, setCustom] = useState(blankPersonalization);
@@ -42,7 +47,7 @@ export function ProductDetails({ product, badge }: { product: Product; badge?: s
     if (!variant?.available || busy) return;
     setError(undefined);
     try {
-      await addItem({ variantId: variant.id, quantity, ...custom });
+      await addItem({ variantId: variant.id, quantity, ...custom }, product.title);
     } catch (error) {
       setError(messageFor(error));
     }
@@ -50,8 +55,9 @@ export function ProductDetails({ product, badge }: { product: Product; badge?: s
 
   return (
     <article className="product-grid">
-      <Gallery photo={photo} images={product.images} choose={setIndex} title={product.title} />
+      <Gallery photo={photo} images={product.images} choose={(next) => { setIndex(next); setGalleryChanged(true); }} title={product.title} slug={product.slug} changed={galleryChanged} />
       <form className="product-info" onSubmit={add}>
+        <p className="eyebrow product-kicker">From the cake counter</p>
         {badge && <span className="ribbon product-info__badge">{badge}</span>}
         <div className="product-info__heading">
           <h1>{product.title}</h1>

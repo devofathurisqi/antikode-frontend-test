@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "./cart-provider";
@@ -18,14 +18,14 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Logo />
+      <Logo olive />
       <nav aria-label="Main navigation" className="site-nav">
         <div className="desktop-links">
           {mainLinks.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
-          <span aria-hidden="true" className="nav-dot">•</span>
         </div>
         <button type="button" className="nav-action" onClick={() => openCart()} aria-haspopup="dialog" aria-expanded={open} aria-label={count ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}>
-          Cart {count > 0 && <span aria-hidden="true">({count})</span>}
+          <ShoppingBag size={16} strokeWidth={1.5} aria-hidden="true" /> Cart
+          {count > 0 && <span key={count} className="cart-count" aria-hidden="true">{count}</span>}
         </button>
         <Link href="/account" className="desktop-account">Account</Link>
         <div className="mobile-menu">

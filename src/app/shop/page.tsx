@@ -8,8 +8,11 @@ export const metadata: Metadata = { title: "Shop" };
 export default function ShopPage() {
   return (
     <section className="shop page-gutter" aria-labelledby="shop-heading">
-      <h1 id="shop-heading" className="section-title">Handcrafted Signature Cakes</h1>
-      <p className="price-note">*{PRICE_NOTE}</p>
+      <div className="shop-intro">
+        <p className="eyebrow">Union Bakery / The Collection</p>
+        <h1 id="shop-heading" className="section-title">Handcrafted <em>signature cakes.</em></h1>
+        <p className="price-note">*{PRICE_NOTE}</p>
+      </div>
       <Suspense fallback={<CatalogSkeleton />}><Catalog /></Suspense>
     </section>
   );

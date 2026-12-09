@@ -18,10 +18,11 @@ interface CartContextValue {
   open: boolean;
   delivery: Delivery | undefined;
   editingId: string | undefined;
+  addedTitle: string | undefined;
   openCart: (stage?: CartStage, id?: string) => void;
   closeCart: () => void;
   refreshCart: () => Promise<void>;
-  addItem: (item: Personalization & { variantId: string; quantity: number }) => Promise<void>;
+  addItem: (item: Personalization & { variantId: string; quantity: number }, title: string) => Promise<void>;
   editItem: (item: Personalization & { lineId: string; quantity: number }) => Promise<boolean>;
   removeItem: (lineId: string) => Promise<void>;
   checkout: (details: Delivery | { resume: true }) => Promise<CheckoutResult>;
@@ -37,6 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<CartStage | null>(null);
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string>();
+  const [addedTitle, setAddedTitle] = useState<string>();
   const [delivery, setDelivery] = useState<Delivery>();
   const pending = useRef(false);
   const revision = useRef(0);
@@ -85,6 +87,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   function closeCart() {
     setOpen(false);
     setEditingId(undefined);
+    setAddedTitle(undefined);
   }
 
   async function mutate(action: string, body: object) {
@@ -106,14 +109,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function addItem(item: Personalization & { variantId: string; quantity: number }) {
+  async function addItem(item: Personalization & { variantId: string; quantity: number }, title: string) {
     await mutate("add", item);
+    setAddedTitle(title);
     openCart();
   }
 
   async function editItem(item: Personalization & { lineId: string; quantity: number }) {
     try {
       await mutate("edit", item);
+      setAddedTitle(undefined);
       openCart();
       toast.success("Cart updated");
       return true;
@@ -126,6 +131,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   async function removeItem(lineId: string) {
     try {
       await mutate("remove", { lineId });
+      setAddedTitle(undefined);
       toast.success("Item removed from your cart");
     } catch (error) {
       setError(messageFor(error));
@@ -153,7 +159,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
   return (
-    <CartContext.Provider value={{ cart, count, loading, busy, error, stage, open, delivery, editingId,
+    <CartContext.Provider value={{ cart, count, loading, busy, error, stage, open, delivery, editingId, addedTitle,
       openCart, closeCart, refreshCart, addItem, editItem, removeItem, checkout }}>
       {children}
     </CartContext.Provider>
