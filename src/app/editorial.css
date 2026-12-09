@@ -231,7 +231,7 @@ main > section[id] { scroll-margin-top: 86px; }
       content: "";
       position: absolute;
       z-index: -1;
-      inset: 0 -12px 0 -34px;
+      inset: 0 0 0 -34px;
       background: radial-gradient(ellipse at center, #1d2518 23%, #1d2518df 53%, transparent 76%);
       pointer-events: none;
     }
@@ -267,6 +267,8 @@ main > section[id] { scroll-margin-top: 86px; }
 .product-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); padding-inline: var(--gutter); gap: clamp(23px, 4.6vw, 76px); margin-block: clamp(24px, 5vw, 69px) clamp(42px, 6vw, 90px); }
 .product-gallery__large { aspect-ratio: 5/6; }
 .gallery-photo { position: absolute; inset: 0; }
+.product-gallery__large { animation: gallery-arrival 480ms var(--ease-out) both; }
+.product-gallery__large { animation: gallery-arrival 480ms var(--ease-out) both; }
 .gallery-photo[data-photo-change] { animation: print-right 590ms var(--ease-out) both; }
 .product-gallery__thumbs { padding: 13px 0 0; }
 .product-info { padding: 0; animation: page-arrive 500ms var(--ease-out) both; }
@@ -317,6 +319,7 @@ main > section[id] { scroll-margin-top: 86px; }
 .faq-page .section-title { margin-bottom: 35px; }
 
 .site-footer { background: #281719; }
+.footer-grid a { display: inline-flex; align-items: center; min-height: 28px; max-width: 100%; }
 .footer-endnote { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-block: clamp(50px, 7vw, 100px) 36px; border-bottom: 1px solid #604546; color: var(--paper); }
 .footer-endnote p { font: 400 clamp(3.4rem, 7vw, 8rem)/.83 var(--title-face); letter-spacing: -.055em; }
 .footer-endnote em { color: var(--brass); }
@@ -328,6 +331,7 @@ main > section[id] { scroll-margin-top: 86px; }
 @keyframes print-right { from { clip-path: inset(0 0 0 15%); opacity: .55; transform: translateX(6px) scale(1.025); } to { clip-path: inset(0); opacity: 1; transform: none; } }
 @keyframes print-left { from { clip-path: inset(0 15% 0 0); opacity: .55; transform: translateX(-6px) scale(1.025); } to { clip-path: inset(0); opacity: 1; transform: none; } }
 @keyframes page-arrive { from { opacity: .75; transform: translateY(11px); } to { opacity: 1; transform: none; } }
+@keyframes gallery-arrival { from { clip-path: inset(0 12% 0 0); } to { clip-path: inset(0); } }
 @keyframes number-rise { from { opacity: .5; transform: translateY(4px) scale(.86); } to { opacity: 1; transform: none; } }
 @keyframes slice-aperture { 0%, 9% { clip-path: inset(0); } 100% { clip-path: inset(8% 46% 10% 4.5%); } }
 @keyframes slice-lens { 0%, 9% { transform: none; } 100% { transform: translateX(-19%) scale(.84); } }

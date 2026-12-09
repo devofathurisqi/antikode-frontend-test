@@ -34,12 +34,12 @@ export function ShopCatalog({ products, labels }: { products: ProductSummary[]; 
         <ul className="catalog-grid" aria-label="All cakes">
           {matches.map((product) => (
             <li key={product.id}>
-              <Link className="product-card" href={"/shop/" + product.slug} prefetch={false}>
+              <Link className="product-card" href={"/shop/" + product.slug} prefetch={false} transitionTypes={["cake-navigation"]}>
                 <ViewTransition name={"cake-" + product.slug} default="none" share="cake-share">
                   <div className="product-card__image">
-                  <CakeImage image={product.image} sizes="(max-width: 600px) 50vw, (max-width: 1023px) 33vw, 25vw" />
-                  {labels[product.slug] && <span className="ribbon">{labels[product.slug]}</span>}
-                  <span className="product-card__arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
+                    <CakeImage image={product.image} sizes="(max-width: 600px) 50vw, (max-width: 1023px) 33vw, 25vw" />
+                    {labels[product.slug] && <span className="ribbon">{labels[product.slug]}</span>}
+                    <span className="product-card__arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
                   </div>
                 </ViewTransition>
                 <div className="product-card__label"><h3>{product.title}</h3><Price price={product.price} /></div>
