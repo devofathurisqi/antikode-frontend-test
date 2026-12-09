@@ -65,14 +65,14 @@ function CartView({ heading }: { heading: HeadingRef }) {
         ) : items.length ? (
           <ul className="cart-items" aria-label="Cart items">
             {items.map((item) => (
-              <li className="cart-item" key={item.id} data-just-added={addedTitle === item.title || undefined}>
+              <li className="cart-item" data-line={item.id} key={item.id} data-just-added={addedTitle === item.title || undefined}>
                 <div className="cart-item__image"><CakeImage image={item.image && { ...item.image, alt: "" }} sizes="80px" /></div>
                 <div className="cart-item__info">
                   <div className="cart-item__name"><h3>{item.title}</h3><Price price={item.price} quantity={item.quantity} /></div>
                   <p>{displaySize(item.variant)}{item.cakeWording ? " with cake wording" : ""}{item.greetingWording ? " · greeting card" : ""}</p>
                   {!item.available && <p className="stock-note">Sold out</p>}
                   <div className="cart-item__actions">
-                    <span className="cart-item__quantity">{item.quantity}<span aria-hidden="true">×</span><span className="sr-only"> units</span></span>
+                    <span key={item.quantity} className="cart-item__quantity quantity-value">{item.quantity}<span aria-hidden="true">×</span><span className="sr-only"> units</span></span>
                     <button type="button" disabled={busy} aria-label={"Edit " + item.title} onClick={() => openCart("edit", item.id)}>Edit</button>
                     <button type="button" disabled={busy} aria-label={"Remove " + item.title} onClick={() => void removeItem(item.id)}>Remove</button>
                   </div>

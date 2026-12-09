@@ -10,6 +10,7 @@ import "@fontsource/eb-garamond/latin-400-italic.css";
 import "@fontsource/eb-garamond/latin-400.css";
 import "./globals.css";
 import "./editorial.css";
+import "./atelier.css";
 
 export const metadata: Metadata = {
   title: { default: "Union Bakery | Handcrafted Cakes", template: "%s | Union Bakery" },

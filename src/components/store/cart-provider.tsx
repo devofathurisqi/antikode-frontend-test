@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { packOrder } from "./pack-order";
 import { toast } from "sonner";
 import { storeRequest, messageFor, StoreRequestError } from "@/lib/store/client";
 import type { Cart, CartState, Delivery, Personalization } from "@/lib/store/types";
@@ -90,7 +91,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setAddedTitle(undefined);
   }
 
-  async function mutate(action: string, body: object) {
+  async function mutate(action: string, body: object, confirmed?: () => Promise<void>) {
     if (pending.current) throw new StoreRequestError("Please wait for the cart to finish updating.", "BUSY");
     pending.current = true;
     revision.current += 1;
@@ -100,6 +101,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const send = () => storeRequest<CartState>(action, body);
       const result = "locks" in navigator ? await navigator.locks.request("union-cart", send) : await send();
+      if (confirmed) await confirmed().catch(() => undefined);
       setCart(result.cart);
       if (!result.cart?.items.length) setDelivery(undefined);
       channel.current?.postMessage("changed");
@@ -110,7 +112,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   async function addItem(item: Personalization & { variantId: string; quantity: number }, title: string) {
-    await mutate("add", item);
+    await mutate("add", item, () => packOrder(item.greetingWording.trim()));
     setAddedTitle(title);
     openCart();
   }
@@ -130,7 +132,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   async function removeItem(lineId: string) {
     try {
-      await mutate("remove", { lineId });
+      await mutate("remove", { lineId }, async () => {
+        const row = document.querySelector<HTMLElement>('[data-line="' + CSS.escape(lineId) + '"]');
+        if (row && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          await row.animate([{ opacity: 1 }, { opacity: 0, transform: "translateX(18px)" }], { duration: 180 }).finished;
+        }
+      });
       setAddedTitle(undefined);
       toast.success("Item removed from your cart");
     } catch (error) {
